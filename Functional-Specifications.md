@@ -1,110 +1,224 @@
 Functional Specification Standard
 
+#Introduction
+The main purpose of this application is to train and improve American Sign Language (ASL) skills through multiple exercises based around recorded videos of signs or phrases of signs. 
 
-Introduction
-In general terms, the functional specification states what the proposed system is to do, whereas design is how the system is to be constructed to meet the functional specification. However in writing it, some consideration of design issues must take place, to ensure a realistic system is specified.
-The functional specification should be clear, consistent, precise and unambiguous. The user requirement may mean that the user interface should be included in this document for some projects, whereas for others this will be done at the design stage either within a document or developed via a prototype.
-It is important that there is a draft functional specification before the design stage on any project is started and that the functional specification is agreed and issued normally within a week of the final quality review. There must be a milestone on the project plan for the issue of the functional specification. The functional specification must be kept up-to-date, as this is the communication with the world outside the development staff.
-The following should be used as a standard for a functional specification with some mandatory sections. The layout itself is at the discretion of the author except for Chapter 1. The document should have a standard front page, document authorisation page containing the title, issue, author and quality controller and contents page. Use diagrams where appropriate.
-Do not be afraid of examples! Use them copiously throughout, as a brief, concrete example often illustrates a point much more succinctly than a normative explanation. Also remember to keep the examples interesting, as this is a useful way of keeping the reader’s interest – this is just as important in a functional specification as in any other type of document.
+##1.1 Summary 
+Users will be able to create, view, delete, share, and edit flash cards of ASL. They will be able to use these cards in different types of exercises like multiple choice quizzes, filling in a word after a video has been shown, and quizzes for words. The quizzes will be in the form of a self-assessment, where users will be able to grade themselves. Our target audience is anyone interested in learning ASL. 
 
-1. Introduction
-An introductory sentence or two about the project as this is probably the first document written on the project.
-1.1. Summary
-A few sentences summarising the project: what it is, who it is for (customer or internal), is it a bespoke project, a product, a demo.
-1.2. Requirements
-This section should state the requirements the functional specification is attempting to fulfil. This may be an understanding of a customer’s requirement or a statement given as an internal starting point, e.g. produce a comprehensive mail tool in minimum time. Normally requirements are by their nature unstructured with high and low level statements intermingled. This section should refer to a separate requirements document if it exists. If there is anything else clarifying the requirement such as faxes these should also be referred to and probably a copy put into an Appendix.
-1.3. Numbers
-This section should detail the number of users expected to use the system, how often, expected number of transactions (per minute/hour/day), peak usage times etc.
-The question that should be asked of project stakeholders up-front is: "What numbers are we looking at?"
-Capacity/response time needs have to be outlined so that we don't come up with a slow/tiny system, or don't totally over-do it and come up with a n-tier EJB solution costing $500k, when the system will only ever have 20 simultaneous users.
-Such information will make a big difference to the architecture, i.e. the eventual design specification. This is why it is vital to establish these figures early in the project.
-These figures are such an overarching issue that they do not belong in any one section. In fact the issue is expanded upon in several sections, such as User Community, Performance and Expandability.
+##1.2 Requirements 
+This application will have the following features:
+Create a flash card (30 seconds maximum video length)
+Edit questions (time cropping)
+Delete cards
+Share cards/decks (sending and receiving cards and/or decks via QR code)
+Organize “decks” of cards (grouping cards together)
+Take multiple types of quizzes
+Multiple choice quiz (View a card’s video and choose the correct word/phrase answer out of the options displayed)
+Fill in the blank (View a card’s video and type in the correct word)
+Flashcards (View a word, practice the signs, and view the card’s video after for confirmation)
+Record performance of users
+Scores will be determined on a self-assessment basis for the flash card functionality.
+Show the user if they got the correct answer after each question.
+“Smart” quiz feature ***stretch goal***
+Will use user’s question success rate to build quizzes for them.
+Questions answered correctly most of the time will have a smaller chance of being seen in quizzes.
+Questions with lower scores will show up more often in future quizzes.
 
-1.4. Existing System
-This section should include an explanation of the system we are replacing, even if it’s an old manual system.
-What problems does the current system have? Which of these problems do we solve?
-What useful functions of the current system will we not provide (Constraints)?
-Depending on the depth of analysis required, this section may also describe the root causes of each problem. “Root cause” analysis is a systematic way of uncovering the underlying cause of an identified problem:
-“It’s amazing how much people do know about the problem behind the problem; it’s just that no-one – by which we usually mean management – had taken the time to ask them before. So, ask them and then ask them again.”
-Source: Managing Software Requirements: A Unified Approach by Dean Leffingwell, Don Widrig – Chapter 4, “The Five Steps in Problem Analysis”
+##1.3 Numbers
+Approximately 4% of the U.S. population has some level of proficiency in ASL. A generous assumption would be that roughly 4% of the Portland population will be using this application at its peak. Depending on the how fast users want to learn, we can expect this app to be used anywhere from daily to once a week. Considering this is a self learning application, peak usage times would generally come during free time of users meaning ultimately it will vary. However, we can expect higher usage during afternoon and evening hours when users get off work, school etc.
 
-1.5. Terminology
-This section should contain all words or phrases having a special meaning for this project with a clear, concise, unambiguous statement on their meaning.
-1.6. References
-List any document references with numbers, remembering to include issue numbers and/or dates so that the actual version is identified and refer to them as ref[n] in the rest of the document.
+The application itself will not utilize a client-server model. Users of the application will store videos locally on their devices of use. This means videos will take a considerable amount of memory on each device depending on how many videos the user decides to create. On average, 1 minute of video on a current smartphone will have a size of 130mb. We will be able to lower the quality and compress videos due their nature and decrease that size to a worst case of 50mb for a maximum length video (30 seconds), or 20 videos per 1gb of memory. Cards will be expected to load within 100 milliseconds. 
 
-2. Functional Description
-The rest of the document may be divided into individual sections or chapters depending on the size and complexity of the system. Avoid forward references as the flow of the document is lost; consider re-ordering of the document in such circumstances.
-Whereas requirements tend to be unstructured, the functions provided to fulfil the requirements must be structured. All statements as to functionality, should be written clearly using consistent terminology such that a test could be written to ensure the final system, performs as described and also that a design should fall naturally with no interpretation being necessary. It should be possible to draw up a table of functions within full system and product tests and incorporate a test for each function. To this end all functional statements should be numbered.
-It may be that basic functionality could be identified such that some items are mandatory whereas some are highly desirable which should be clear from the requirements. If this is so, then identify these in this specification.
-The functions should be grouped where possible under sub-headings to make an easily readable and understandable system.
-All the following underlined headings must be included somewhere in the document, not necessarily in the order given here. If it is not relevant or we are not addressing it for this system, then say so.
+##1.4 Existing System
+Current ASL learning applications only contain static data for users to work with. They provide either a stock of pre-recorded videos and/or still images of ASL signs. Videos will allow for a better way to learn ASL phrases, which can be difficult to learn from static images. Current applications don’t allow users to create/share their own ASL videos. Allowing users to create/share their own videos allows them exposure to a much larger set of ASL words. The feature to share videos will allow users to potentially be exposed to variations of the same phrase from different users. Additionally, not allowing users to share their own ASL videos can potentially limit the amount a richness gained from communicating in a language with different people. Since current systems only utilize static data, they potentially limit the “robustness” gained from learning from real life people. 
 
-Use Cases
-Most likely these will be kept in a separate document or CASE tool, referenced from the functional specification. Development of the use cases and functional specification should happen in parallel, where information from one feeds the other incrementally.
-Always avoid repetition. The amount of detail in the rest of the functional specification will depend on the number of use cases that have been written.
-Although important, use cases do not capture all functional requirements: this is why we need an encompassing functional specification. The availability of a separate document also discourages use case authors from putting too much detail in the use case (e.g. functional requirements instead of usage scenario text) or the wrong detail (e.g. boundary conditions), which are both common mistakes.
-(Note this is a similar approach to the Unified Process “Supplementary Spec” which captures additional detail that should be kept separate from the use case).
-Where the functional specification references a use case, always use the unique use case name (e.g. “Perform Order Entry”). Depending on the size of the system being modelled, you might also need to include the package name.
-Similarly, if the use case references an item in the functional spec, always use the section and number of the functional item (e.g. “User Community, item 1.2.3.4”). If possible (given the constraints of the word processor or CASE tool being used) provide a hyperlink that takes the reader directly to the referenced item.
+Our system will be providing that robustness by allowing users to create, edit, and share their own sign videos. By doing this, we create a cooperative environment for ASL users who wish to learn together. However, our system will not be providing facts and history about ASL which previous systems do. The stock of provided videos will be much more limited than previous systems, relying mostly on users to create and test themselves.
 
-User Community
-Identification of who the system is aimed at. There may be more than one group of people and each group may have slightly different requirements. Are we providing different functions to fulfil these or not?
-These groups of people are normally identified as use case roles (i.e. actors), and the functions assigned to each role as individual use cases. Where this information does not fit into the use case model, it should be captured in the main functional specification instead.
+##1.5 Terminology
+ASL - American Sign Language
+UI - User Interface
 
-Administration Functions
-How will the system be administered? Are there separate functions for an administrator? Is there any security built in to stop others using administrative functions? Passwords?
+#2. Functional Description
+##2.1 Use Cases
+###Use Case 1: Edit / Create Deck
+Primary Actor: User
+Brief: The user adds or edits a pre-existing deck, selecting the cards that will be in it.
+Preconditions: The user has cards and wants to create a deck.
+Postcondition: A new deck is created, or a pre-existing deck is modified.
+Triggers: The user selects the “edit/create deck” button from the home screen or menu.
 
-Error Handling
-How errors should be handled should be stated. Identify the different types and reasons for the classification.
+-- - - - - -- - - - - - - -- - - - - -- - - - - - - -- - - - - -- - - - - - - -- - - - - -- - - - - - - -- - - - - -- - - - - - - -- -  
+###Use Case 2: Take A Quiz
+Primary Actor: User 
+Scope: ASL app 
+Level: Any user 
+Brief: The user chooses type of quiz, and the deck to take a quiz. Users get feedback immediately after answer any questions, and score at the end of quiz. 
+Precondition: user has existing desk with cards. 
+Postcondition:  The quiz is generated. Have correct answer for each question. Able to popup feedback after each answer. The system calculate and give back result at the end of quiz. 
+Triggers: User selects the “TAKE QUIZ” then choose one of three quizzes to take.
 
-Security
-Security considerations are an important part of any project. This section should detail possibilities of abuse of the system.
-Along with error handling, the specification has to handle “the negative path”. There is no point in having a system that does lots of good things if it also does lots of bad things.
+-- - - - - -- - - - - - - -- - - - - -- - - - - - - -- - - - - -- - - - - - - -- - - - - -- - - - - - - -- - - - - -- - - - - - - -- -  
+###Use Case 3: UNDO edit of current video
+Primary Actor: User 
+Scope: ASL app 
+Level: Any user 
+Brief: The user chooses to edit a new video, then decides to UNDO this editing, and revert to the pre-edit state of the video.
+Precondition: User has edited a video, and wants to UNDO
+Postcondition:  If the user has not committed the video (by hitting OK), they can undo the video edit, which will revert the video to its state before the edit
+Triggers: User selects “UNDO” button?
 
-Help
-What type of help is to be provided?
+-- - - - - -- - - - - - - -- - - - - -- - - - - - - -- - - - - -- - - - - - - -- - - - - -- - - - - - - -- - - - - -- - - - - - - -- -  
+###Use Case 4: Create a Card/Video
+Primary Actor: User 
+Scope: ASL app 
+Level: Any user 
+Brief: The user records a video of a sign language word or phrase to be used for practice. 
+Precondition: None
+Postcondition: User will have access to a new card/video and will be prompted to crop the video immediately after filming. Video will automatically be stored into the default deck and may be manually stored into others.
+Triggers: User selects “MANAGE CARDS” and “CREATE” buttons.
 
-Printing
-Ensure any printing to be provided is stated.
+-- - - - - -- - - - - - - -- - - - - -- - - - - - - -- - - - - -- - - - - - - -- - - - - -- - - - - - - -- - - - - -- - - - - - - -- -  
+###Use Case 5: Share a video (sending)
+Primary Actor: User (sender) 
+Scope: Single ASL app
+Level: Any user 
+Brief: Videos or cards may be shared via connection between phones using a QR code as a key. Receiving phone will scan a QR code produced by the sending phone and a connection will be made to send the video. Multiple videos may be shared at once. Multiple users may receive videos at the same time.
+Precondition: User has a video ready to be sent. 
+Postcondition: Once a video(s) is sent, connection will be severed and a completion prompt will pop up on the screen.
+Triggers: User selects “SHARE” and the “SEND” button.
 
-Interfaces
-User
-This could be a chapter in its own right if it is a full definition. If it is deferred to the design specification stage, this should be stated.
-Software
-We may be interfacing to existing software. This should be stated, e.g. toolkits, back ends of existing packages. State versions. Do interface documents exist?
+-- - - - - -- - - - - - - -- - - - - -- - - - - - - -- - - - - -- - - - - - - -- - - - - -- - - - - - - -- - - - - -- - - - - - - -- -  
+###Use Case 6: Sharing a video (Receiving) 
+Primary Actor: User (receiving) 
+Scope: Two devices with the ASL app 
+Level: Any user 
+Brief: Users may receive a video(s) from a sending phone after scanning the sending device’s QR code and establishing a connection. 
+Precondition: None
+Postcondition:  User will now have a new video(s) which will automatically be added to the default deck.
+Triggers: User selects “SHARE” and “RECEIVE” buttons.
 
-Boundary Conditions
-It should be clear what are the extremes to be taken into consideration. These items may have come up. This will vary with different systems but it could be items such as number of users, size of forms, number of forms.
+-- - - - - -- - - - - - - -- - - - - -- - - - - - - -- - - - - -- - - - - - - -- - - - - -- - - - - - - -- - - - - -- - - - - - - -- -  
+###Use Case 7: Delete a Deck
+Primary Actor: User 
+Scope: ASL app 
+Level: Any user 
+Brief: User has the ability to delete decks they have created. Default deck cannot be deleted.
+Precondition: User no longer wants a deck they created
+Postcondition: Selected deck no longer exists.
+Triggers: User selects “MANAGE DECK” and “DELETE” buttons.
 
-Constraints
-All other constraints not specified under particular headings. For example: economic, political, technical, system, environmental, scheduling constraints.
+-- - - - - -- - - - - - - -- - - - - -- - - - - - - -- - - - - -- - - - - - - -- - - - - -- - - - - - - -- - - - - -- - - - - - - -- -  
+###Use Case 8: Take Quiz, Multiple Choice
+Primary Actor: User 
+Scope: Quizzes 
+Level: Any user 
+Brief: The multiple choice quiz runs shows the user a predetermined amount of questions. The question will show the user one video from the selected deck and present four possible translations in written english. User then chooses one answer. After every question the user will be shown the correct answer.
+Precondition: User has at minimum one card in the default deck.
+Postcondition: User is prompted with the accuracy of their answers.
+Triggers: User selects “TAKE QUIZ” and “MULTIPLE CHOICE” buttons.
 
-Platforms
-We should list which platforms we will be supporting. Name a reference platform or platforms plus appropriate operating system versions.
+-- - - - - -- - - - - - - -- - - - - -- - - - - - - -- - - - - -- - - - - - - -- - - - - -- - - - - - - -- - - - - -- - - - - - - -- -  
+###Use Case 9: Take Quiz, Fill in the Blank
+Primary Actor: User 
+Scope: Quizzes
+Level: Any user 
+Brief: A fill in the blank quiz will prompt the user with a predetermined number of questions based on the deck chosen. Users will be shown a video from the deck and the user must type in the correct translation. The correct answer will be shown to the user after submission.
+Precondition: At least one card in one deck exists. 
+Postcondition: App presents user with a score of how well they did on the quiz.
+Triggers: User selects “TAKE QUIZ” and “FILL IN THE BLANK” buttons?
 
-Internationalisation
-Is this to be included in the product now or in the future?
+-- - - - - -- - - - - - - -- - - - - -- - - - - - - -- - - - - -- - - - - - - -- - - - - -- - - - - - - -- - - - - -- - - - - - - -- -  
+###Use Case 10: Take Quiz, Flash Cards
+Primary Actor: User 
+Scope: Quizzes
+Level: Any user 
+Brief: Quiz presents user with a word and requests user to practice signing the word. User may then hit the next button to view the correct video. User then moves on to the next card. User may then check if they answered correctly or not.
+Precondition: At least one card in one deck exists.
+Postcondition: None
+Triggers: User selects “TAKE QUIZ” and “FLASH CARD” buttons?
 
-Performance
-Capacity
-Response times
+-- - - - - -- - - - - - - -- - - - - -- - - - - - - -- - - - - -- - - - - - - -- - - - - -- - - - - - - -- - - - - -- - - - - - - -- - 
+###Use Case 11: Share a video (Email)
+Primary Actor: User (sender) 
+Scope: Single ASL app
+Level: Any user 
+Brief: Videos or cards may be shared via email between users. The receiving phone will simply unpack the sent file and add it to the app’s system. Multiple videos may be shared at once by sending decks. Multiple users may receive videos at the same time via mass email.
+Precondition: User has a video ready to be sent. 
+Postcondition: Once a video(s) is sent, a small confirmation of it being sent will be posted to the screen.
+Triggers: User selects “SHARE” and the “EMAIL” button.
 
-Portability
-Although we may only be supporting one platform initially, we almost certainly will want to be able to port developments to other platforms. This should be stated here.
+-- - - - - -- - - - - - - -- - - - - -- - - - - - - -- - - - - -- - - - - - - -- - - - - -- - - - - - - -- - - - - -- - - - - - - -- -  
+###Use Case 6: Sharing a video (Receiving) 
+Primary Actor: User (receiving) 
+Scope: A devices with the ASL app and a user that has received an email with an attachment. 
+Level: Any user 
+Brief: Users may receive a video(s) from an email after receiving an Email.
+Precondition: User receives card(s) via E-mail
+Postcondition:  User will now have a new card or deck which will automatically be added to the default deck or will receive an error message if the attachment is not of the correct format.
+Triggers: User receives and opens a deck attachment created by Case 11. 
 
-Expandability
-State the likely expansion requirements. Some of the items may have been considered earlier in the document. These should be referred to from this section and any additional items put in.
 
-Customisation
-Are we allowing the user to customise the system? If so, what are we going to provide?
+##2.2 Administrative Functions
+System will be entirely self administered once the download is complete. There will be no administrators as this is a capstone project and once it is complete, it will be left alone. That being said, there will not be any account information created or stored for an administrator or users.
 
-Support & Maintenance
-Are any functions to be included to make maintenance and support easier, e.g. internal monitoring of traffic flows.
+##2.3 Error Handling
+Video Corruption
+If a card is unplayable for any reason then: 
+A message will be sent to user upon saving or loading the card if it has been corrupted and is unplayable. 
+Card will promptly be deleted after corruption 
+Sharing Failure
+If a Memory error occurs when receiving device does not have enough memory to store an incoming card; The user whose device is full will be alerted.
+If any other errors occur a general error message will be displayed.
+ After transfer Message will tell how many cards were successfully transferred so the sharing user can check against expected numbers
+Request to try again will be displayed if there are any errors.
+Incorrect signing/language
+No functionality to support this
+Network Error
+If when receiving device cannot connect to the sender
+Then Network error message displays, alerting the user that they were unable to connect.
+Permissions Error
+If the User has disabled any permissions that this app needs 
+Then the user will be prompted to re-enable them when they are required or the app will skip over the functionality and back to the main menu, after alerting the user.
 
-Configuration Management
-How are we proposing to manage the various software versions?
+##2.4 Security
+QR codes will be used to handle video sharing between two parties. A QR code will contain information necessary for receivers/senders to share sign videos (cards). Once the code has been verified, sharing will be allowed between the devices. All cards (sign videos) sent and received will be monitored and verified by the users themselves. There is no support for protection against sending inappropriate cards.
 
-Documentation
-List the documents that will be produced. This could refer to the project plan if that exists and contains such a list, otherwise it should be stated here.
+##2.5 User Interface
+Using Android Studio to create the UI. No tutorial will be provided for use of UI, however it will be simple and self explanatory. UI will include the following options on the main menu (subject to change):
+Create cards
+Delete card
+Create deck
+Delete deck
+Sort deck (alphabetically, by time) 
+Take Quiz
+Multiple Choice
+Fill in the blank
+Flashcards
+Share Card/deck
+
+##2.6 Boundary Conditions
+Videos
+30 seconds maximum
+1 Second minimum
+Decks
+Maximum number of videos: unlimited (until device memory runs out)
+Minimum of 2 videos per deck
+Maximum number of decks: unlimited (until device memory runs out)
+There will be no memory constraints on videos or decks. This app will support as much information as the phone’s memory can hold. The phone will notify the user when it’s memory is at full. 
+
+Distance
+Two devices sharing will need to be within a predetermined distance to share the cards/decks 
+
+Access
+Application is limited to users that have access to the project repo or access to the android store.
+
+Updates
+Application will be limited to release version only, no plans on updating to any new ones.
+
+
+##2.7 Platforms
+This application will be designed to work with Android phones exclusively. Minimum Android version to run this application will be API 23.
+
+##2.8 Maintenance and Support
+Application will be receiving no further maintenance or support after official release onto the Android Play Store.
